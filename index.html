@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ukraine Crypto Relief Fund - Donate Now</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container { 
+            background: white; 
+            border-radius: 20px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            max-width: 500px; 
+            width: 100%; 
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+        .header h1 { 
+            font-size: 28px; 
+            font-weight: 700; 
+            margin-bottom: 10px;
+        }
+        .header p { 
+            font-size: 16px; 
+            opacity: 0.95; 
+            font-weight: 300;
+        }
+        .flag { 
+            width: 60px; 
+            height: 40px; 
+            background: linear-gradient(to bottom, #005BBB 0%, #005BBB 33%, #FFD500 33%, #FFD500 66%, #FF0000 66%, #FF0000 100%);
+            margin: 20px auto;
+            border-radius: 4px;
+        }
+        .content { padding: 40px 30px; }
+        .urgency { 
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24); 
+            color: white; 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .form-group { 
+            margin-bottom: 25px; 
+        }
+        label { 
+            display: block; 
+            font-weight: 500; 
+            margin-bottom: 8px; 
+            color: #333;
+            font-size: 14px;
+        }
+        input, select { 
+            width: 100%; 
+            padding: 15px; 
+            border: 2px solid #e1e8ed; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus { 
+            outline: none; 
+            border-color: #667eea; 
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .crypto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .crypto-option {
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .crypto-option:hover { border-color: #667eea; }
+        .crypto-option.selected { 
+            border-color: #667eea; 
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .crypto-icon { font-size: 24px; margin-bottom: 5px; }
+        .amount-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .amount-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 16px;
+        }
+        .amount-btn:hover, .amount-btn.active { 
+            border-color: #667eea; 
+            background: #667eea; 
+            color: white;
+        }
+        .donate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .donate-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+        .donate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .wallet-address {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 14px;
+            word-break: break-all;
+            text-align: center;
+            border: 1px solid #e1e8ed;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e1e8ed;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ecdc4, #44a08d);
+            width: 78%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+        .loading { display: none; text-align: center; padding: 20px; }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success { color: #27ae60; }
+        .error { color: #e74c3c; }
+        @media (max-width: 480px) {
+            .container { margin: 10px; }
+            .header { padding: 30px 20px; }
+            .content { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="flag"></div>
+            <h1>Ukraine Crypto Relief Fund</h1>
+            <p>Every donation helps provide immediate humanitarian aid</p>
+        </div>
+        
+        <div class="content">
+            <div class="urgency">
+                <i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>
+                Goal: $2.5M | Raised: $1.95M
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            
+            <form id="donationForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Cryptocurrency</label>
+                    <div class="crypto-grid">
+                        <div class="crypto-option" data-crypto="BTC">
+                            <div class="crypto-icon">₿</div>
+                            Bitcoin (BTC)
+                        </div>
+                        <div class="crypto-option" data-crypto="ETH">
+                            <div class="crypto-icon">Ξ</div>
+                            Ethereum (ETH)
+                        </div>
+                        <div class="crypto-option" data-crypto="USDT">
+                            <div class="crypto-icon">₮</div>
+                            USDT (TRC20)
+                        </div>
+                        <div class="crypto-option" data-crypto="USDC">
+                            <div class="crypto-icon">₿</div>
+                            USDC (ERC20)
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedCrypto" value="BTC">
+                </div>
+                
+                <div class="form-group">
+                    <label>Wallet Address</label>
+                    <input type="text" id="walletAddress" placeholder="Paste your wallet address here..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Donation Amount (USD)</label>
+                    <div class="amount-group">
+                        <button type="button" class="amount-btn active" data-amount="50">$50</button>
+                        <button type="button" class="amount-btn" data-amount="100">$100</button>
+                        <button type="button" class="amount-btn" data-amount="250">$250</button>
+                        <button type="button" class="amount-btn" data-amount="500">$500</button>
+                    </div>
+                    <input type="number" id="customAmount" placeholder="Enter custom amount" min="10" step="0.01">
+                </div>
+                
+                <button type="submit" class="donate-btn" id="donateBtn">
+                    <i class="fas fa-heart"></i> Donate Now & Save Lives
+                </button>
+            </form>
+            
+            <div class="wallet-address" id="walletDisplay" style="display: none;">
+                <strong>Send to:</strong><br>
+                <span id="targetAddress">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</span>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Processing your generous donation...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crypto selection
+        document.querySelectorAll('.crypto-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.crypto-option').forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                document.getElementById('selectedCrypto').value = option.dataset.crypto;
+            });
+        });
+
+        // Amount buttons
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('customAmount').value = btn.dataset.amount;
+            });
+        });
+
+        // Form submission
+        document.getElementById('donationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('fullName', document.getElementById('fullName').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('crypto', document.getElementById('selectedCrypto').value);
+            formData.append('walletAddress', document.getElementById('walletAddress').value);
+            formData.append('amount', document.getElementById('customAmount').value || document.querySelector('.amount-btn.active').dataset.amount);
+            
+            // Show wallet and loading
+            document.getElementById('walletDisplay').style.display = 'block';
+            document.getElementById('donateBtn').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            
+            try {
+                const response = await fetch('/donate', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('loading').innerHTML = `
+                        <div style="color: #27ae60;">
+                            <i class="fas fa-check-circle" style="font-size: 48px; margin-bottom: 10px;"></i>
+                            <p>Thank you! Your donation is being processed.</p>
+                            <p>Please send ${result.amount} ${result.crypto} to the address above.</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('loading').innerHTML = `
+                    <div style="color: #e74c3c;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 48px; margin-bottom: 10px;"></i>
+                        <p>Connection error. Please try again.</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
